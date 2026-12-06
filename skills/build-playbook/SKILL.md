@@ -9,7 +9,7 @@ Four stages, each answering one question and leaving behind an artifact the next
 
 | Stage | Question it answers | Artifact | Move on when… |
 |---|---|---|---|
-| 1. Memo | What is it, for whom, and what is it *not*? | `docs/memo.md` | The user approves it and it has one clear point of view |
+| 1. Memo | What is it, for whom, and what is it *not*? | `docs/memo.md` | The user explicitly OKs it (stop and wait), and it has one clear point of view |
 | 2. Proof of concept | Can this be done? | Working prototype + `docs/poc-log.md` | The riskiest assumption is answered (yes or no) |
 | 3. Harden | Does it work *every* time on what matters? | `evals/eval-table.md` + a runner + a report | Every launch-blocking row passes |
 | 4. Memorable | Why would anyone care, and how fast do they feel it? | `docs/magic-plan.md` | The path to the first "wow" is short and the result is worth showing someone |
@@ -49,6 +49,8 @@ The questions (1–5 are the core; 6–8 are additions that make later stages ea
 **Before saving, read the draft as a skeptic.** Do "who it's for" and "why would someone care" explain why this needs to exist? Do any two assumptions contradict each other (if someone already does this work properly, why are they asking the user)? A contradiction usually means the real need isn't understood yet. Make it the first question to the user, and keep anything that depends on it out of the "done" list until it's answered. Assumptions the whole plan rests on are questions, not facts.
 
 Fill in `assets/memo-template.md`, keep it to about a page, and save it in the project. Before calling it done, run the quality checks in `references/memo.md` — chiefly: can you say who it's for and the one thing it does in a single breath?
+
+**Then stop and wait for the user's OK before building anything**, even if they said "get started" or "just build it". Show the memo, the open questions (with your proposed answers), and the proof-of-concept you'd build next, then end your turn. A memo takes seconds to change and code doesn't, and building on unconfirmed assumptions is the exact failure this stage exists to prevent. Go straight to building only if the user explicitly says to skip the memo or approves it.
 
 ## Stage 2 — Build the proof of concept fast
 
