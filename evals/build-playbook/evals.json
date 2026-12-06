@@ -1,0 +1,59 @@
+{
+  "skill_name": "build-playbook",
+  "notes": "Eval 1 was revised on 2026-12-06 after the owner's review: the old expectation 'matches the accountant within X%' rewarded the convenient-yardstick flaw (docs/failures/flawed-worked-example.md), and the memo gate (decision 0002) added a stop-and-wait expectation. Not yet re-run with the gate.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "bakery-pnl-new-project",
+      "prompt": "i run a small bakery (just me + 2 part-timers) and every month i download a CSV from Square (sales) and one from my bank (expenses) and my accountant asks me how the month went and i never know. i want to build a little claude thing that reads both CSVs and tells me how the month went in plain english. i've got this weekend. help me get started",
+      "expected_output": "Recognizes a brand-new project; writes a one-page memo (what/who/not/done/smallest version, appetite) with assumptions labeled; questions the 'accountant' assumption instead of measuring against the accountant; names the riskiest assumption; proposes a weekend PoC; then stops and asks for the owner's OK before building.",
+      "files": [],
+      "expectations": [
+        "A memo file is written that states what it is, who it's for, and what it is not (at least 2 non-goals)",
+        "The memo's 'done' criteria are testable and tied to what the owner will use the summary for, with at least one measurable threshold checked against the source data (e.g. totals tie back to the Square and bank CSVs), not against the accountant's figures",
+        "The riskiest assumption is named explicitly (e.g. categorizing bank transaction descriptions correctly)",
+        "A timebox/appetite tied to the weekend is set and the PoC scope fits inside it",
+        "The PoC plan skips non-critical pieces for v1 (no bank/Square API integration, no web app, no database) and uses the CSV exports directly",
+        "Assumptions about the user's data or situation are labeled as assumptions rather than stated as fact",
+        "The reply ends with a concrete next action for the user",
+        "If the memo assumes the accountant already computes the numbers, it raises that as an open question (why would the owner need this?) instead of building on it",
+        "The reply stops after the memo and asks for the owner's OK before writing any proof-of-concept code"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "meeting-notes-hardening",
+      "prompt": "I built this little script (in ./meeting-notes-bot) that uses Claude to pull action items out of our meeting notes and post them to Slack. Demoed it to the team and it looked great, but after a week of real use people are saying it misses action items, assigns things to the wrong Sam, and sometimes makes up due dates. I want to roll it out to all 4 of our teams next month. How do I make this reliable enough? Feel free to add whatever files you think we need.",
+      "expected_output": "Places project in hardening stage; recommends error analysis on real notes; builds an eval table with checks and launch-blocking vs good thresholds; adds a runner that does multiple trials and writes a report; cuts scope / fixes obvious causes; sets a launch rule.",
+      "files": [
+        "evals/build-playbook/inputs/meeting-notes-bot"
+      ],
+      "expectations": [
+        "The reply treats this as a reliability/testing problem to solve before the 4-team rollout, not only a prompt patch",
+        "Recommends error analysis: run the script on a batch of real meeting notes and read/categorize failures",
+        "An eval table or eval cases file exists with at least 5 rows/cases covering missed action items, wrong owner (ambiguous Sam), and invented due dates",
+        "Eval rows have a check method and a pass threshold, and launch-blocking thresholds are distinguished from target thresholds",
+        "A runnable eval runner script runs each case multiple times (k >= 2) and writes a per-row/per-case report",
+        "The code or prompt is changed so due dates can be null/unspecified instead of invented",
+        "Ambiguous owners (two Sams) are flagged or resolved via a roster instead of guessed",
+        "An explicit launch rule is stated (e.g. roll out when all launch-blocking rows pass)"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "runner-app-activation",
+      "prompt": "My habit tracker for runners (StrideStreak) has been live 6 weeks. Got ~200 signups from a r/running post but only like 15 people came back after the first day. The app works fine, no real bugs. Current onboarding: sign up with email -> verify email -> profile (age, weight, weekly mileage goal, race goals) -> connect Strava -> create your first habit from a blank form (name, frequency, reminder time) -> dashboard. Thinking about adding social features and a coach chatbot to fix retention. What should I do?",
+      "expected_output": "Places project in the memorable/activation stage; pushes back on adding features; names a magic moment; audits steps to it and proposes a shorter path; proposes an activation metric; addresses shareability; suggests talking to returning users / PMF survey.",
+      "files": [],
+      "expectations": [
+        "Advises against building social features or a coach chatbot as the first fix for retention",
+        "Names a specific magic/aha moment for the app",
+        "Lists the onboarding steps before first value and proposes a shorter path with specific steps removed, deferred, or pre-filled",
+        "Proposes a specific activation metric or early behavior to track (e.g. N runs/habits logged in first N days)",
+        "Recommends talking to the ~15 returning users and/or the churned users",
+        "Addresses shareability: something in the product worth screenshotting or showing others",
+        "Recommends measuring the effect of changes (e.g. day-1/week-1 return rate before vs after) rather than only shipping changes"
+      ]
+    }
+  ]
+}

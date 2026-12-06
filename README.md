@@ -19,3 +19,11 @@ npx skills add mitchelony/mitchel-skills --skill build-playbook -g
 | Skill | What it does |
 |---|---|
 | [build-playbook](skills/build-playbook/SKILL.md) | Four-stage playbook for building with AI: write the memo, build a fast proof of concept, harden it with evals, make it memorable. |
+
+## Working on this repo
+
+Start with [AGENTS.md](AGENTS.md). Before finishing a change, run:
+
+```bash
+python3 scripts/check_repo.py
+```
