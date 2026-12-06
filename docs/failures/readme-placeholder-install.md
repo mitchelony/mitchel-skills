@@ -10,7 +10,7 @@ The README was drafted before the GitHub owner was known, and nothing checked it
 
 ## Prevention
 
-`scripts/check_repo.py` fails on placeholder patterns in the README (`YOUR_…`, `<owner>`, `your-username`). It also checks that every `npx skills add` command names the repo from `git remote get-url origin`, and that every `--skill` names a folder in `skills/`. CI runs it on every PR.
+`scripts/check_repo.py` fails on placeholder patterns in the README (`YOUR_…`, `<owner>`, `your-username`). It also checks that every `npx skills add` command names the canonical repo, `mitchelony/mitchel-skills` (fixed in the script rather than read from `origin`, so a fork's clean README still passes), and that every `--skill` names a folder in `skills/`. CI runs it on every PR.
 
 ## Evidence
 

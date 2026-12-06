@@ -14,13 +14,14 @@ from __future__ import annotations
 
 import json
 import re
-import subprocess
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
-FALLBACK_SOURCE = "mitchelony/mitchel-skills"
+# The canonical repo. README install commands must name it, even in a fork,
+# so this is fixed rather than read from the checkout's git remote.
+CANONICAL_SOURCE = "mitchelony/mitchel-skills"
 
 ALLOWED_KEYS = {"name", "description", "license", "allowed-tools", "metadata", "compatibility"}
 MAX_SKILL_LINES = 500
@@ -139,18 +140,6 @@ def check_skill(skill_dir: Path) -> None:
 
 # ---------- README ----------
 
-def repo_source() -> str:
-    try:
-        url = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"],
-                             capture_output=True, text=True, check=True).stdout.strip()
-        m = re.search(r"github\.com[:/]([^/]+/[^/]+?)(?:\.git)?$", url)
-        if m:
-            return m.group(1)
-    except (OSError, subprocess.CalledProcessError):
-        pass
-    return FALLBACK_SOURCE
-
-
 def check_readme(skill_names: list[str]) -> None:
     readme = ROOT / "README.md"
     if not readme.is_file():
@@ -159,7 +148,7 @@ def check_readme(skill_names: list[str]) -> None:
     text = readme.read_text(encoding="utf-8")
     for m in PLACEHOLDERS.finditer(text):
         err(readme, f"placeholder '{m.group(0)}' left in README; use the real owner")
-    source = repo_source()
+    source = CANONICAL_SOURCE
     for m in re.finditer(r"npx skills add (\S+)", text):
         if m.group(1) != source:
             err(readme, f"install command uses '{m.group(1)}'; it should be '{source}'")

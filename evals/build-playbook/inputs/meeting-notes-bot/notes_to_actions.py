@@ -6,7 +6,7 @@ SLACK_WEBHOOK = os.environ["SLACK_WEBHOOK_URL"]
 client = anthropic.Anthropic()
 
 PROMPT = """Extract the action items from these meeting notes.
-Return JSON: [{"owner": "...", "task": "...", "due": "..."}]
+Return JSON: [{{"owner": "...", "task": "...", "due": "..."}}]
 
 Notes:
 {notes}"""
